@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bac Pro MSPC – Manuel complet</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&display=swap');
+:root{--p:#9333ea;--s:#6b21a8;--bg:#f1f5f9;--c:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial;background:var(--bg);color:#1f2937}
+header{background:#ff0000;color:#fff;padding:80px 30px;text-align:center;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;width:100%;height:100%;background-image:repeating-linear-gradient(45deg,transparent,transparent 35px,rgba(255,255,255,.05) 35px,rgba(255,255,255,.05) 70px);opacity:0.3}
+.graffiti-text{font-family:'Rubik Wet Paint',cursive;font-size:8vw;font-weight:900;color:#9333ea;text-transform:uppercase;letter-spacing:10px;position:relative;display:inline-block;filter:drop-shadow(0 0 20px rgba(147,51,234,0.8)) drop-shadow(5px 5px 0px #6b21a8) drop-shadow(10px 10px 0px #4c1d95);animation:glow 2s ease-in-out infinite alternate;z-index:1;-webkit-text-stroke:3px #ffd700;text-stroke:3px #ffd700;paint-order:stroke fill}
+.drip{position:absolute;width:8px;background:linear-gradient(to bottom,#9333ea,#6b21a8);border-radius:0 0 50% 50%;animation:drip-fall 3s ease-in-out infinite}
+.drip1{left:15%;height:60px;top:100%;animation-delay:0s}
+.drip2{left:25%;height:80px;top:100%;animation-delay:0.5s}
+.drip3{left:40%;height:50px;top:100%;animation-delay:1s}
+.drip4{left:55%;height:70px;top:100%;animation-delay:0.3s}
+.drip5{left:70%;height:65px;top:100%;animation-delay:0.8s}
+.drip6{left:85%;height:55px;top:100%;animation-delay:1.2s}
+.drip-gold{position:absolute;width:6px;background:linear-gradient(to bottom,#ffd700,#ffa500);border-radius:0 0 50% 50%;animation:drip-fall 2.5s ease-in-out infinite}
+.drip-gold1{left:20%;height:40px;top:100%;animation-delay:0.2s}
+.drip-gold2{left:48%;height:45px;top:100%;animation-delay:0.9s}
+.drip-gold3{left:78%;height:38px;top:100%;animation-delay:1.4s}
+@keyframes drip-fall{0%{height:0;opacity:0}20%{opacity:1}100%{opacity:0.8}}
+@keyframes glow{from{filter:drop-shadow(0 0 20px rgba(147,51,234,0.6))}to{filter:drop-shadow(0 0 40px rgba(147,51,234,1))}}
+.sparkle{position:absolute;color:#ffd700;font-size:2em;animation:sparkle 2s ease-in-out infinite;z-index:1}
+.sparkle1{top:10%;left:10%;animation-delay:0s}
+.sparkle2{top:15%;right:15%;animation-delay:0.5s}
+.sparkle3{bottom:80%;left:20%;animation-delay:1s}
+.sparkle4{bottom:80%;right:10%;animation-delay:1.5s}
+@keyframes sparkle{0%,100%{opacity:0;transform:scale(0.5) rotate(0deg)}50%{opacity:1;transform:scale(1.2) rotate(180deg)}}
+header p{color:#ffd700;font-size:1.8em;margin-top:120px;font-weight:bold;text-shadow:2px 2px 4px rgba(0,0,0,0.5);position:relative;z-index:1;-webkit-text-stroke:2px #9333ea;text-stroke:2px #9333ea;paint-order:stroke fill}
+
+/* Grille de logos */
+main{max-width:1400px;margin:60px auto;padding:20px}
+.subjects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;padding:40px 20px}
+.subject-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.1);transition:all 0.4s ease;cursor:pointer;position:relative}
+.subject-card:hover{transform:translateY(-15px);box-shadow:0 20px 50px rgba(147,51,234,0.3)}
+.subject-card::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,rgba(147,51,234,0.1),rgba(255,215,0,0.1));opacity:0;transition:opacity 0.4s;z-index:1;pointer-events:none}
+.subject-card:hover::before{opacity:1}
+.subject-image{width:100%;height:250px;object-fit:cover;display:block;transition:transform 0.4s}
+.subject-card:hover .subject-image{transform:scale(1.1)}
+.subject-name{padding:25px;text-align:center;font-size:1.8em;font-weight:bold;color:var(--p);background:#f8fafc;position:relative;z-index:2}
+.click-hint{text-align:center;color:#64748b;font-size:1em;margin-top:20px;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* Section des chapitres (cachée par défaut) */
+.chapters-section{display:none;background:var(--c);margin-bottom:30px;padding:40px;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,.08);animation:slideIn 0.5s ease}
+@keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.chapters-section.active{display:block}
+.back-btn{display:inline-block;padding:12px 30px;background:var(--p);color:#fff;border:none;border-radius:25px;font-size:1.1em;font-weight:bold;cursor:pointer;margin-bottom:30px;transition:all 0.3s}
+.back-btn:hover{background:var(--s);transform:scale(1.05)}
+h2{color:var(--p);font-size:2.5em;margin-bottom:30px}
+h3{margin-top:20px;color:var(--s)}
+.bloc{background:#f8fafc;border-left:5px solid var(--p);padding:15px;border-radius:8px;margin:12px 0}
+footer{text-align:center;padding:20px;color:#475569}
+</style>
+</head>
+<body>
+<header>
+<div class="sparkle sparkle1">✦</div>
+<div class="sparkle sparkle2">★</div>
+<div class="sparkle sparkle3">✨</div>
+<div class="sparkle sparkle4">⭐</div>
+<div class="graffiti-text">
+RÉVISION<br>BAC
+<div class="drip drip1"></div>
+<div class="drip drip2"></div>
+<div class="drip drip3"></div>
+<div class="drip drip4"></div>
+<div class="drip drip5"></div>
+<div class="drip drip6"></div>
+<div class="drip-gold drip-gold1"></div>
+<div class="drip-gold drip-gold2"></div>
+<div class="drip-gold drip-gold3"></div>
+</div>
+
+<p>Bac Pro MSPC • Manuel complet • Toutes matières</p>
+</header>
+
+<main>
+<div id="home-section">
+<p class="click-hint">👇 Clique sur une matière pour voir les chapitres 👇</p>
+<div class="subjects-grid">
+<div class="subject-card" onclick="showChapters('pse')">
+<img src="logos/logo_5.png" alt="PSE" class="subject-image">
+<div class="subject-name">🏥 Prévention Santé Environnement</div>
+</div>
+
+<div class="subject-card" onclick="showChapters('maths')">
+<img src="logos/logo_3.jpeg" alt="Maths" class="subject-image">
+<div class="subject-name">🔢 Mathématiques</div>
+</div>
+
+<div class="subject-card" onclick="showChapters('histoire')">
+<img src="logos/logo_4.jpeg" alt="Histoire" class="subject-image">
+<div class="subject-name">🌍 Histoire</div>
+</div>
+
+<div class="subject-card" onclick="showChapters('anglais')">
+<img src="logos/logo_1.jpeg" alt="Anglais" class="subject-image">
+<div class="subject-name">🗣️ Anglais</div>
+</div>
+
+<div class="subject-card" onclick="showChapters('physique')">
+<img src="logos/logo_2.jpeg" alt="Physique" class="subject-image">
+<div class="subject-name">🧪 Physique-Chimie</div>
+</div>
+
+<div class="subject-card" onclick="showChapters('francais')">
+<img src="logos/logo_0.jpeg" alt="Français" class="subject-image">
+<div class="subject-name">✍️ Français</div>
+</div>
+</div>
+</div>
+
+<!-- Sections des chapitres -->
+<div id="chapters-container"></div>
+</main>
+
+<footer>
+<p>Plateforme Bac Pro MSPC – Manuel de révisions</p>
+</footer>
+
+<script>
+// Contenu des chapitres (copié de l'ancien site)
+const chaptersContent = {
+    pse: `
+<button class="back-btn" onclick="backToHome()">← Retour aux matières</button>
+<h2>🏥 Prévention Santé Environnement</h2>
+
+<div class="bloc">
+<h3>Chapitre 1 : Sécurité alimentaire</h3>
+<h4>1. Dimensions de la qualité alimentaire</h4>
+<ul>
+<li><strong>Qualité nutritionnelle</strong> : nutriments essentiels (protéines, glucides, lipides, vitamines, minéraux).</li>
+<li><strong>Qualité organoleptique</strong> : goût, odeur, texture, couleur.</li>
+<li><strong>Qualité sanitaire</strong> : absence de dangers microbiologiques et chimiques.</li>
+</ul>
+<h4>2. Maintien de la qualité microbiologique</h4>
+<ul>
+<li>Respect de la chaîne du froid</li>
+<li>Traitements : congélation, stérilisation, lyophilisation, sous vide</li>
+<li>Hygiène : lavage des mains, DLC/DDM</li>
+</ul>
+<h4>3. Gestion des allergènes</h4>
+<p>14 allergènes majeurs obligatoires : gluten, lait, œufs, poissons, arachides, fruits à coque…</p>
+<h4>4. Dispositifs de sécurité alimentaire</h4>
+<p>Rôle de la DDPP : contrôles, inspections, rappels de produits.</p>
+</div>
+
+<div class="bloc">
+<h3>Chapitre 2 : Les différentes ressources en énergie</h3>
+<h4>Énergies non renouvelables</h4>
+<ul>
+<li>Fossiles : pétrole, gaz, charbon</li>
+<li>Nucléaire : uranium</li>
+<li>Polluantes, épuisables, GES</li>
+</ul>
+<h4>Énergies renouvelables</h4>
+<ul>
+<li>Solaire, éolien, hydraulique, biomasse, géothermie</li>
+<li>Durables, moins polluantes</li>
+</ul>
+<h4>Impact environnemental et sanitaire</h4>
+<p>Pollution, réchauffement climatique, impacts sur la santé.</p>
+<h4>Gestes écocitoyens</h4>
+<ul>
+<li>Économies d'énergie</li>
+<li>Transports durables</li>
+<li>Consommation responsable</li>
+</ul>
+</div>
+
+<div class="bloc">
+<h3>Chapitre 3 : Suivi médical et vaccination en milieu professionnel</h3>
+<ul>
+<li>VIP (suivi standard)</li>
+<li>EMA (postes à risque)</li>
+<li>Visite de pré-reprise et de reprise</li>
+<li>Visite à la demande</li>
+</ul>
+<h4>Mécanismes de défense</h4>
+<ul>
+<li>Immunité non spécifique</li>
+<li>Immunité spécifique</li>
+</ul>
+<h4>Vaccination</h4>
+<p>Vaccins obligatoires ou recommandés pour protéger l'individu et le collectif.</p>
+</div>
+
+<div class="bloc">
+<h3>Chapitre 4 : Procédures et indemnisation en cas d'accident du travail</h3>
+<ul>
+<li>Accident du travail (AT)</li>
+<li>Maladie professionnelle (MP)</li>
+</ul>
+<h4>Procédures</h4>
+<ul>
+<li>Déclaration AT : 24h salarié / 48h employeur</li>
+<li>MP : déclaration à la CPAM</li>
+</ul>
+<h4>Indemnisation</h4>
+<ul>
+<li>Soins médicaux</li>
+<li>Indemnités journalières</li>
+<li>Rente d'incapacité</li>
+</ul>
+</div>
+
+<div class="bloc">
+<h3>Chapitre 5 : Les Risques Psychosociaux (RPS)</h3>
+<ul>
+<li>Stress</li>
+<li>Violences internes</li>
+<li>Violences externes</li>
+</ul>
+<h4>Conséquences</h4>
+<p>Troubles du sommeil, fatigue, absentéisme.</p>
+<h4>Prévention</h4>
+<ul>
+<li>Primaire, secondaire, tertiaire</li>
+</ul>
+</div>
+
+<div class="bloc">
+<h3>Chapitre 6 : Les risques liés à l'activité physique au travail</h3>
+<ul>
+<li>TMS</li>
+<li>Atteintes de la colonne vertébrale</li>
+</ul>
+<h4>Prévention</h4>
+<ul>
+<li>Aides mécaniques</li>
+<li>EPI</li>
+<li>Formation PRAP</li>
+</ul>
+</div>
+
+<div class="bloc">
+<h3>Chapitre 7 : L'analyse d'une situation de travail</h3>
+<h4>Déterminants</h4>
+<ul>
+<li>Opérateur</li>
+<li>Entreprise</li>
+</ul>
+<h4>Travail prescrit / réel</h4>
+<p>Différence entre consignes et réalité du terrain.</p>
+<h4>Prévention</h4>
+<ul>
+<li>Suppression du risque</li>
+<li>Protection collective / individuelle</li>
+<li>Formation</li>
+</ul>
+</div>
+
+<div class="bloc">
+<h3>Chapitre 8 : Les inégalités de traitement au travail</h3>
+<ul>
+<li>Discrimination interdite par la loi</li>
+<li>25 critères</li>
+<li>Index égalité femmes-hommes</li>
+</ul>
+<h4>Recours</h4>
+<p>CSE, inspection du travail, Défenseur des droits, prud'hommes.</p>
+</div>
+    `,
+    
+    maths: `
+<button class="back-btn" onclick="backToHome()">← Retour aux matières</button>
+<h2>🔢 Mathématiques</h2>
+
+<div class="bloc">
+<h3>Chapitre 1 : Suites numériques</h3>
+<h4>Définition</h4>
+<p>Une suite numérique est une liste ordonnée de nombres notée (u<sub>n</sub>).</p>
+<h4>Formules à connaître</h4>
+<ul>
+<li>Suite arithmétique : u<sub>n</sub> = u<sub>0</sub> + n × r</li>
+<li>Suite géométrique : u<sub>n</sub> = u<sub>0</sub> × q<sup>n</sup></li>
+</ul>
+<h4>Méthodes utilisées au bac</h4>
+<ul>
+<li>Identifier le type de suite</li>
+<li>Calculer un terme</li>
+<li>Résoudre une situation concrète</li>
+</ul>
+<h4>Exemple concret</h4>
+<p>Une machine produit 100 pièces de plus chaque jour → suite arithmétique.</p>
+</div>
+
+<div class="bloc">
+<h3>Chapitre 2 : Fonctions polynômes de degré 3</h3>
+<h4>Définition</h4>
+<p>Une fonction polynôme de degré 3 s'écrit : f(x) = ax³ + bx² + cx + d.</p>
+<h4>Formules à connaître</h4>
+<ul>
+<li>Calcul d'image : f(x)</li>
+<li>Lecture graphique</li>
+</ul>
+<h4>Méthodes utilisées au bac</h4>
+<ul>
+<li>Lire une courbe</li>
+<li>Compléter un tableau de variations</li>
+</ul>
+<h4>Exemple concret</h4>
+<p>Étudier l'évolution de la température d'un moteur.</p>
+</div>
+
+<div class="bloc">
+<h3>Chapitre 3 : Vecteurs dans l'espace</h3>
+<h4>Définition</h4>
+<p>Un vecteur est défini par ses coordonnées (x ; y ; z).</p>
+<h4>Formules à connaître</h4>
+<ul>
+<li>Somme : →u + →v</li>
+<li>Différence : →u − →v</li>
+</ul>
+<h4>Méthodes utilisées au bac</h4>
+<ul>
+<li>Calculer des coordonnées</li>
+<li>Vérifier un déplacement</li>
+</ul>
+<h4>Exemple concret</h4>
+<p>Déplacement d'un chariot automatisé.</p>
+</div>
+
+<div class="bloc">
+<h3>Chapitre 4 : Statistiques à deux variables</h3>
+<h4>Définition</h4>
+<p>Étude du lien entre deux grandeurs.</p>
+<h4>Formules à connaître</h4>
+<ul>
+<li>Droite d'ajustement affine</li>
+</ul>
+<h4>Méthodes utilisées au bac</h4>
+<ul>
+<li>Tracer un nuage de points</li>
+<li>Interpréter une tendance</li>
+</ul>
+<h4>Exemple concret</h4>
+<p>Durée de fonctionnement et taux de panne.</p>
+</div>
+
+<div class="bloc">
+<h3>Chapitre 5 : Calcul intégral</h3>
+<h4>Définition</h4>
+<p>Une primitive F vérifie F'(x) = f(x).</p>
+<h4>Formules à connaître</h4>
+<ul>
+<li>∫ ax dx = a/2 x²</li>
+</ul>
+<h4>Méthodes utilisées au bac</h4>
+<ul>
+<li>Calculer une primitive</li>
+<li>Calculer une aire</li>
+</ul>
+<h4>Exemple concret</h4>
+<p>Calcul d'énergie consommée.</p>
+</div>
+
+<div class="bloc">
+<h3>Chapitre 6 : Probabilités</h3>
+<h4>Définition</h4>
+<p>La probabilité mesure la chance qu'un événement se produise.</p>
+<h4>Formules à connaître</h4>
+<ul>
+<li>P(A) = nombre de cas favorables / nombre de cas possibles</li>
+</ul>
+<h4>Méthodes utilisées au bac</h4>
+<ul>
+<li>Identifier les événements</li>
+<li>Calculer une probabilité</li>
+</ul>
+<h4>Exemple concret</h4>
+<p>Probabilité de panne d'un système.</p>
+</div>
+    `,
+    
+    histoire: `
+<button class="back-btn" onclick="backToHome()">← Retour aux matières</button>
+<h2>🌍 Histoire</h2>
+
+<div class="bloc">
+<h3>Thème 1 : Le monde depuis 1945</h3>
+<h4>Définition</h4>
+<p>Depuis 1945, le monde est marqué par de grands changements politiques, économiques et sociaux.</p>
+<h4>Points essentiels du programme</h4>
+<ul>
+<li>Fin de la Seconde Guerre mondiale</li>
+<li>Guerre froide (États-Unis / URSS)</li>
+<li>Décolonisation</li>
+</ul>
+<h4>Méthodes au bac</h4>
+<ul>
+<li>Se repérer dans le temps</li>
+<li>Identifier les causes et conséquences</li>
+</ul>
+<h4>Exemple concret</h4>
+<p>La chute du mur de Berlin en 1989.</p>
+</div>
+
+<div class="bloc">
+<h3>Thème 2 : La France depuis 1945</h3>
+<h4>Définition</h4>
+<p>La France a connu des transformations politiques, économiques et sociales majeures depuis la fin de la guerre.</p>
+<h4>Points essentiels du programme</h4>
+<ul>
+<li>IVe et Ve République</li>
+<li>Modernisation économique</li>
+<li>Évolution de la société française</li>
+</ul>
+<h4>Méthodes au bac</h4>
+<ul>
+<li>Analyser un document historique</li>
+<li>Expliquer une évolution</li>
+</ul>
+<h4>Exemple concret</h4>
+<p>Les Trente Glorieuses (1945-1975).</p>
+</div>
+
+<div class="bloc">
+<h3>Thème 3 : Être citoyen en France</h3>
+<h4>Définition</h4>
+<p>La citoyenneté française repose sur des droits et des devoirs.</p>
+<h4>Points essentiels du programme</h4>
+<ul>
+<li>Valeurs républicaines</li>
+<li>Droits et devoirs du citoyen</li>
+<li>Participation démocratique</li>
+</ul>
+<h4>Méthodes au bac</h4>
+<ul>
+<li>Expliquer un symbole républicain</li>
+<li>Justifier l'importance d'un droit</li>
+</ul>
+<h4>Exemple concret</h4>
+<p>Le droit de vote en France.</p>
+</div>
+
+<div class="bloc">
+<h3>Thème 4 : Les mémoires de la Seconde Guerre mondiale</h3>
+<h4>Définition</h4>
+<p>La mémoire est la manière dont les sociétés se souviennent des événements passés.</p>
+<h4>Points essentiels du programme</h4>
+<ul>
+<li>Mémoire de la Résistance</li>
+<li>Mémoire de la Shoah</li>
+<li>Reconnaissance officielle</li>
+</ul>
+<h4>Méthodes au bac</h4>
+<ul>
+<li>Analyser une image ou un texte</li>
+<li>Expliquer un enjeu mémoriel</li>
+</ul>
+<h4>Exemple concret</h4>
+<p>Les commémorations du 8 mai.</p>
+</div>
+    `,
+    
+    anglais: `
+<button class="back-btn" onclick="backToHome()">← Retour aux matières</button>
+<h2>🗣️ Anglais</h2>
+
+<div class="bloc">
+<h3>Axe 1 : Monde professionnel et MSPC</h3>
+<h4>Définition</h4>
+<p>En anglais professionnel, l'élève apprend à communiquer dans des situations liées au travail.</p>
+<h4>Vocabulaire à connaître</h4>
+<ul>
+<li>Job, company, factory, technician</li>
+<li>Machine, maintenance, safety</li>
+</ul>
+<h4>Méthodes utilisées au bac</h4>
+<ul>
+<li>Comprendre une situation professionnelle</li>
+<li>Répondre simplement et clairement</li>
+</ul>
+<h4>Exemple concret</h4>
+<p>Présenter son métier de technicien de maintenance.</p>
+</div>
+
+<div class="bloc">
+<h3>Axe 2 : Communication au travail</h3>
+<h4>Définition</h4>
+<p>Savoir échanger des informations avec des collègues ou un supérieur.</p>
+<h4>Notions clés</h4>
+<ul>
+<li>Giving instructions</li>
+<li>Asking questions</li>
+<li>Reporting a problem</li>
+</ul>
+<h4>Méthodes au bac</h4>
+<ul>
+<li>Compréhension orale ou écrite</li>
+<li>Interaction simple</li>
+</ul>
+<h4>Exemple concret</h4>
+<p>Signaler une panne à un responsable.</p>
+</div>
+
+<div class="bloc">
+<h3>Axe 3 : Vie quotidienne et société</h3>
+<h4>Définition</h4>
+<p>Comprendre des documents liés à la vie de tous les jours.</p>
+<h4>Vocabulaire courant</h4>
+<ul>
+<li>Housing, transport, leisure</li>
+<li>Daily routine</li>
+</ul>
+<h4>Méthodes au bac</h4>
+<ul>
+<li>Repérer les informations principales</li>
+<li>Exprimer une opinion simple</li>
+</ul>
+<h4>Exemple concret</h4>
+<p>Parler de sa journée type.</p>
+</div>
+
+<div class="bloc">
+<h3>Axe 4 : Culture et pays anglophones</h3>
+<h4>Définition</h4>
+<p>Découvrir les pays anglophones et leur culture.</p>
+<h4>Connaissances attendues</h4>
+<ul>
+<li>UK, USA, Australia</li>
+<li>Traditions, way of life</li>
+</ul>
+<h4>Méthodes au bac</h4>
+<ul>
+<li>Comprendre un document culturel</li>
+<li>Faire des phrases simples</li>
+</ul>
+<h4>Exemple concret</h4>
+<p>Présenter un pays anglophone.</p>
+</div>
+
+<div class="bloc">
+<h3>Grammaire essentielle pour le bac</h3>
+<ul>
+<li>Présent simple / prétérit</li>
+<li>Futur (will / going to)</li>
+<li>Questions et formes négatives</li>
+</ul>
+</div>
+
+<div class="bloc">
+<h3>Expression orale et écrite (attendu bac)</h3>
+<ul>
+<li>Se présenter</li>
+<li>Parler de son stage</li>
+<li>Décrire une situation professionnelle</li>
+</ul>
+</div>
+    `,
+    
+    physique: `
+<button class="back-btn" onclick="backToHome()">← Retour aux matières</button>
+<h2>🧪 Physique-Chimie</h2>
+
+<div class="bloc">
+<h3>Chapitre 1 : Rayonnement thermique et effet de serre</h3>
+<h4>Définition claire</h4>
+<p>Le rayonnement thermique est une énergie émise par les corps chauds. L'effet de serre est un phénomène naturel qui permet de maintenir la température de la Terre.</p>
+<h4>Formules / notions à connaître</h4>
+<ul>
+<li>Tout corps chaud émet un rayonnement thermique</li>
+<li>Les gaz à effet de serre retiennent la chaleur</li>
+</ul>
+<h4>Méthodes utilisées au bac</h4>
+<ul>
+<li>Expliquer un phénomène scientifique</li>
+<li>Identifier les causes et conséquences</li>
+</ul>
+<h4>Exemple concret MSPC</h4>
+<p>Échauffement d'une machine industrielle et impact sur l'environnement.</p>
+</div>
+
+<div class="bloc">
+<h3>Chapitre 2 : Puissance consommée par un appareil électrique</h3>
+<h4>Définition claire</h4>
+<p>La puissance électrique correspond à l'énergie consommée par un appareil par unité de temps.</p>
+<h4>Formules à connaître</h4>
+<ul>
+<li>P = U × I</li>
+<li>E = P × t</li>
+</ul>
+<h4>Méthodes utilisées au bac</h4>
+<ul>
+<li>Lire une plaque signalétique</li>
+<li>Calculer une puissance ou une énergie</li>
+</ul>
+<h4>Exemple concret MSPC</h4>
+<p>Calcul de la consommation électrique d'un moteur.</p>
+</div>
+
+<div class="bloc">
+<h3>Chapitre 3 : Réaction d'oxydoréduction et corrosion</h3>
+<h4>Définition claire</h4>
+<p>Une réaction d'oxydoréduction est une réaction chimique avec transfert d'électrons. La corrosion est une dégradation des métaux.</p>
+<h4>Notions à connaître</h4>
+<ul>
+<li>Oxydation / réduction</li>
+<li>Présence d'eau et d'oxygène</li>
+</ul>
+<h4>Méthodes utilisées au bac</h4>
+<ul>
+<li>Identifier une réaction chimique</li>
+<li>Proposer une solution de protection</li>
+</ul>
+<h4>Exemple concret MSPC</h4>
+<p>Corrosion d'un arbre ou d'un châssis métallique.</p>
+</div>
+
+<div class="bloc">
+<h3>Chapitre 4 : Pression dans un fluide immobile</h3>
+<h4>Définition claire</h4>
+<p>La pression dans un fluide immobile augmente avec la profondeur.</p>
+<h4>Formules à connaître</h4>
+<ul>
+<li>P = ρ × g × h</li>
+</ul>
+<h4>Méthodes utilisées au bac</h4>
+<ul>
+<li>Identifier les grandeurs</li>
+<li>Appliquer la formule</li>
+</ul>
+<h4>Exemple concret MSPC</h4>
+<p>Pression de l'huile dans un circuit hydraulique.</p>
+</div>
+    `,
+    
+    francais: `
+<button class="back-btn" onclick="backToHome()">← Retour aux matières</button>
+<h2>✍️ Français</h2>
+
+<div class="bloc">
+<h3>Objet d'étude 1 : Se raconter, se représenter</h3>
+<h4>Définition claire</h4>
+<p>Cet objet d'étude s'intéresse à la façon dont un auteur parle de lui-même et construit son identité à travers l'écriture.</p>
+<h4>Notions à connaître</h4>
+<ul>
+<li>Autobiographie</li>
+<li>Récit personnel</li>
+<li>Point de vue</li>
+</ul>
+<h4>Méthodes utilisées au bac</h4>
+<ul>
+<li>Identifier le narrateur</li>
+<li>Comprendre les sentiments exprimés</li>
+</ul>
+<h4>Exemple concret</h4>
+<p>Un texte où un personnage raconte une expérience marquante.</p>
+</div>
+
+<div class="bloc">
+<h3>Objet d'étude 2 : Dire, écrire, agir sur le monde</h3>
+<h4>Définition claire</h4>
+<p>La littérature peut servir à dénoncer des injustices et à faire réfléchir le lecteur.</p>
+<h4>Notions à connaître</h4>
+<ul>
+<li>Argumentation</li>
+<li>Dénonciation</li>
+<li>Engagement</li>
+</ul>
+<h4>Méthodes utilisées au bac</h4>
+<ul>
+<li>Repérer la thèse</li>
+<li>Identifier les arguments</li>
+</ul>
+<h4>Exemple concret</h4>
+<p>Un texte dénonçant le travail des enfants ou les inégalités.</p>
+</div>
+
+<div class="bloc">
+<h3>Objet d'étude 3 : Vivre aujourd'hui : l'humanité, le monde, les sciences et la technique</h3>
+<h4>Définition claire</h4>
+<p>Les textes interrogent les progrès scientifiques et techniques et leurs conséquences sur l'humanité.</p>
+<h4>Notions à connaître</h4>
+<ul>
+<li>Progrès technique</li>
+<li>Rapport homme/machine</li>
+<li>Science et société</li>
+</ul>
+<h4>Méthodes utilisées au bac</h4>
+<ul>
+<li>Comprendre un texte explicatif ou argumentatif</li>
+<li>Exprimer un avis personnel</li>
+</ul>
+<h4>Exemple concret</h4>
+<p>Un texte sur les nouvelles technologies ou l'intelligence artificielle.</p>
+</div>
+
+<div class="bloc">
+<h3>Objet d'étude 4 : La parole en spectacle</h3>
+<h4>Définition claire</h4>
+<p>Le théâtre met en scène la parole et les relations entre les personnages.</p>
+<h4>Notions à connaître</h4>
+<ul>
+<li>Dialogue</li>
+<li>Didascalies</li>
+<li>Conflit</li>
+</ul>
+<h4>Méthodes utilisées au bac</h4>
+<ul>
+<li>Identifier une situation de communication</li>
+<li>Comprendre les enjeux d'une scène</li>
+</ul>
+<h4>Exemple concret</h4>
+<p>Une scène de théâtre montrant un conflit entre deux personnages.</p>
+</div>
+
+<div class="bloc">
+<h3>Épreuves du bac – Français</h3>
+<ul>
+<li>Compréhension de texte</li>
+<li>Analyse de document</li>
+<li>Écriture personnelle argumentée</li>
+</ul>
+</div>
+    `
+};
+
+function showChapters(subject) {
+    // Cacher la page d'accueil
+    document.getElementById('home-section').style.display = 'none';
+    
+    // Afficher les chapitres
+    const container = document.getElementById('chapters-container');
+    container.innerHTML = `<div class="chapters-section active">${chaptersContent[subject]}</div>`;
+    
+    // Scroller en haut
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function backToHome() {
+    // Afficher la page d'accueil
+    document.getElementById('home-section').style.display = 'block';
+    
+    // Cacher les chapitres
+    document.getElementById('chapters-container').innerHTML = '';
+    
+    // Scroller en haut
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
